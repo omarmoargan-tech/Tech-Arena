@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhoneHub | دليل الموبايلات</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f3f3f3;
+direction:rtl;
+}
+
+header{
+background:#111;
+color:white;
+text-align:center;
+padding:20px;
+font-size:26px;
+}
+
+.search{
+text-align:center;
+margin:20px;
+}
+
+.search input{
+width:60%;
+padding:10px;
+font-size:16px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+width:90%;
+margin:auto;
+}
+
+.phone{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.phone img{
+width:100%;
+border-radius:10px;
+}
+
+.price{
+color:green;
+font-weight:bold;
+}
+
+.rating{
+color:orange;
+}
+
+button{
+margin-top:10px;
+padding:10px;
+border:none;
+background:#007bff;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+.compare-box{
+background:white;
+margin:30px;
+padding:20px;
+border-radius:10px;
+}
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:30px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+📱 PhoneHub | دليل الموبايلات
+</header>
+
+<div class="search">
+<input type="text" id="search" placeholder="ابحث عن موبايل..." onkeyup="searchPhone()">
+</div>
+
+<div class="container" id="phones">
+
+<div class="phone">
+<img src="https://via.placeholder.com/300">
+<h3>Samsung Galaxy S24</h3>
+<p>شاشة AMOLED 120Hz</p>
+<p class="price">35000 جنيه</p>
+<p class="rating">⭐⭐⭐⭐⭐</p>
+<button onclick="addCompare('Samsung Galaxy S24')">مقارنة</button>
+</div>
+
+<div class="phone">
+<img src="https://via.placeholder.com/300">
+<h3>iPhone 15</h3>
+<p>معالج A16 Bionic</p>
+<p class="price">42000 جنيه</p>
+<p class="rating">⭐⭐⭐⭐⭐</p>
+<button onclick="addCompare('iPhone 15')">مقارنة</button>
+</div>
+
+<div class="phone">
+<img src="https://via.placeholder.com/300">
+<h3>Xiaomi 14</h3>
+<p>Snapdragon 8 Gen 3</p>
+<p class="price">30000 جنيه</p>
+<p class="rating">⭐⭐⭐⭐</p>
+<button onclick="addCompare('Xiaomi 14')">مقارنة</button>
+</div>
+
+</div>
+
+<div class="compare-box">
+<h2>📊 مقارنة الموبايلات</h2>
+<p id="compareList">لم يتم اختيار موبايلات للمقارنة</p>
+</div>
+
+<footer>
+© 2026 PhoneHub
+</footer>
+
+<script>
+
+function searchPhone(){
+let input=document.getElementById("search").value.toLowerCase();
+let phones=document.getElementsByClassName("phone");
+
+for(let i=0;i<phones.length;i++){
+let title=phones[i].getElementsByTagName("h3")[0].innerText.toLowerCase();
+
+if(title.includes(input)){
+phones[i].style.display="block";
+}else{
+phones[i].style.display="none";
+}
+}
+}
+
+let compare=[];
+
+function addCompare(phone){
+
+if(compare.length<2){
+compare.push(phone);
+}else{
+compare.shift();
+compare.push(phone);
+}
+
+document.getElementById("compareList").innerText=compare.join(" VS ");
+
+}
+
+</script>
+
+</body>
+</html>
